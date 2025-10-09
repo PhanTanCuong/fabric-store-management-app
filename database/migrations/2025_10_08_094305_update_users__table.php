@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -13,9 +12,25 @@ return new class extends Migration
     {
         //
         Schema::table('users', function (Blueprint $table) {
-            $table->char('name',length:50)->change();
-            $table->enum('role',['khach_hang','nv_cua_hang','nv_kho'])->default('khach_hang')->after('password');
-            $table->enum('status',['inactive','active'])->default('inactive')->after('role');
+            $table->enum(
+                'role',
+                [
+                    'khach_hang',
+                    'nv_ban_hang',
+                    'nv_kho'
+                ]
+            )
+                ->default('khach_hang')
+                ->after('password');
+            $table->enum(
+                'status',
+                [
+                    'inactive',
+                    'active'
+                ]
+            )
+                ->default('inactive')
+                ->after('role');
         });
     }
 
@@ -25,8 +40,10 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('name')->change();
-            $table->dropColumn(['role','status']);
+            $table->dropColumn([
+                'role',
+                'status'
+            ]);
         });
 
     }
